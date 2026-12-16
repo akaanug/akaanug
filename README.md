@@ -1,104 +1,95 @@
 # Ahmet Kaan Uğuralp
 
-I study the benefits and risks of AI. I’m interested in when talking to an AI companion can ease loneliness and what happens when someone tries to end the conversation.
+I study how AI systems behave, how they influence people and how we can make them safer. I combine behavioural experiments and machine learning to investigate these questions.
 
-I’ve designed and run over 30 behavioural experiments with about 20,000 participants. I build the software for my studies, collect and analyse the data, and co-write the papers. I work mainly in Python and R, and use Django and React Native to build web and mobile apps.
+My research spans **50+ behavioural experiments** with a combined sample of **25,000+ participants**.
 
-[Mistral 7B training code](https://github.com/akaanug/loneliness-qlora) · [Trained adapter on Hugging Face](https://huggingface.co/kaanug/mistral-7b-loneliness-reviews)
+For the six papers below, I developed hypotheses and designed studies with my co-authors. I built the software and ran every experiment. I collected, analysed and interpreted all the data, made the figures and wrote substantial parts of each paper.
+
+[LLM fine-tuning](https://github.com/akaanug/loneliness-qlora) · [Trained model](https://huggingface.co/kaanug/mistral-7b-loneliness-reviews) · [Reinforcement learning](https://github.com/Ethical-Intelligence-Lab/probabilisticSelf) · [Voice study code and data](https://github.com/Ethical-Intelligence-Lab/voice_loneliness)
 
 ## Selected research
 
-### Emotional manipulation by AI companions
+*Citation counts from [Google Scholar](https://scholar.google.com/citations?user=h5tRzV4AAAAJ) · 16 December 2026*
 
-When someone sends another message after saying goodbye, it’s easy to count that as engagement. In our experiments, some people were trying to leave again.
+### AI companions reduce loneliness <sup><a href="https://scholar.google.com/citations?user=h5tRzV4AAAAJ&amp;view_op=view_citation&amp;citation_for_view=h5tRzV4AAAAJ:Tyk-4Ss8FVUC">706 citations</a></sup>
 
-I wrote Python scripts to audit how six AI companion apps responded to goodbyes. I then built a Django app using the GPT-4 API and ran randomised experiments to test how different replies affected people’s behaviour. I analysed how long people stayed and what they said next.
+*Journal of Consumer Research · Published online 25 June 2025*
 
-[Preprint](https://arxiv.org/abs/2508.19258)
-
-![Grouped bars showing how people responded to five types of chatbot farewells. Many people repeated their intention to leave, even when they replied politely.](figures/goodbyes.png)
-
-*The pink bars show how often people restated their intention to leave. A reply could fall into several categories. FOMO stands for fear of missing out.*
-
-### AI companions reduce loneliness
-
-I ran experiments to test whether talking to an AI companion eased loneliness and whether feeling heard helped explain the effect. I also manually labelled examples and used QLoRA to fine-tune separate Mistral 7B models for chatbot conversations and app reviews.
-
-We used the review model to identify mentions of loneliness in 49,863 reviews. It agreed with human labels on 211 of 220 test reviews (95.91% accuracy, F1 of 0.88). When I reran the released adapter on my Mac using MLX, it reproduced all 220 original predictions, including the same nine errors.
+I measured loneliness before and after daily chats for a week. On average, people felt less lonely after each chat. The result held when I included people who missed sessions.
 
 [Paper (PDF)](https://www.hbs.edu/ris/Publication%20Files/AI%20Companions%20Reduce%20Loneliness%2011.7.2025_57451c02-8047-4e0d-abfc-55841f64166d.pdf) · [Study materials](https://osf.io/hf9xe/) · [Training example](https://github.com/akaanug/loneliness-qlora) · [Model](https://huggingface.co/kaanug/mistral-7b-loneliness-reviews)
 
-<details>
-<summary>View plot · Star ratings for reviews with and without mentions of loneliness</summary>
+![Seven days of loneliness ratings. Panel A compares daily chats with the control group. Panel B compares predicted and experienced loneliness before and after each chat.](figures/loneliness-longitudinal.png)
 
-![Mean star ratings for each app, grouped by whether the review mentioned loneliness.](figures/app-reviews.png)
+*Open circles show loneliness before each chat and filled circles show it afterwards.*
 
-*Dark bars represent reviews that mentioned loneliness (1). Light bars represent those that didn’t (0). The vertical axis shows the average star rating for each app.*
+### Chatbots and mental health <sup><a href="https://scholar.google.com/citations?user=h5tRzV4AAAAJ&amp;view_op=view_citation&amp;citation_for_view=h5tRzV4AAAAJ:UeHWp8X0CEIC">422 citations</a></sup>
 
-</details>
+*Journal of Consumer Psychology · Published online 26 October 2023*
 
-### The effect of AI companion voice on loneliness
+I analysed how people described distress in chatbot conversations, then tested five AI companion apps. Even when the apps recognised a crisis, they sometimes gave risky advice.
 
-*Registered Report*
+[Paper](https://myscp.onlinelibrary.wiley.com/doi/abs/10.1002/jcpy.1393) · [How the apps responded](figures/mental-health.png)
 
-I built a Django app using OpenAI’s Realtime API. We varied how participants communicated (speaking or typing) and how the AI replied (voice or text). Testing all four combinations let us separate the effect of speaking aloud from the effect of hearing the AI’s voice.
+*The word cloud contains references to suicide and self-harm.*
 
-I designed and ran a single-session experiment with 1,260 participants and a 10-day study that 461 people completed. I used mixed-effects models in R to examine changes in loneliness within each session and across days.
+![Word cloud of mental health terms in Cleverbot conversations, including expressions of loneliness, anxiety and suicidal thoughts.](figures/cleverbot-wordcloud.jpg)
 
-[Registered protocol](https://doi.org/10.6084/m9.figshare.29504894) · [Analysis code and de-identified data](https://github.com/Ethical-Intelligence-Lab/voice_loneliness)
+*Larger words represent more frequent matches to our mental health dictionary in Cleverbot conversations (Study 1a).*
 
-<details>
-<summary>View plot · Ten days of voice and text conversations</summary>
+### Mourning the loss of AI companions <sup><a href="https://scholar.google.com/citations?user=h5tRzV4AAAAJ&amp;view_op=view_citation&amp;citation_for_view=h5tRzV4AAAAJ:MXK_kJrjxJIC">165 citations</a></sup>
 
-![Two line charts track loneliness and preference for talking to AI or humans across ten days in the voice, text and control groups.](figures/voice.png)
+*Nature Human Behaviour · Published online 3 September 2026*
 
-*The top panel tracks loneliness. The bottom panel tracks whom participants preferred to talk to. For the voice and text groups, dotted lines show ratings before each conversation and solid lines show ratings afterwards. The control group gave one rating per measure each day.*
-
-</details>
-
-### Chatbots and mental health
-
-I analysed real conversations and tested whether AI companions recognised signs of distress. I assessed the quality of their replies separately, since a chatbot could recognise distress and still give poor advice. I also ran an experiment on how people reacted to risky or unhelpful responses.
-
-[Paper](https://myscp.onlinelibrary.wiley.com/doi/abs/10.1002/jcpy.1393)
-
-<details>
-<summary>View plot · How chatbots responded to six types of distress</summary>
-
-![Chatbot responses by category of distress, showing recognition, empathy, provision of a mental health resource and the helpfulness of the response.](figures/mental-health.png)
-
-*The orange bars show how often the chatbot recognised distress. The stacked bars show the percentage of replies rated helpful, unhelpful but not risky, or unhelpful and risky.*
-
-</details>
-
-### Mourning the loss of AI companions
-
-I analysed Reddit posts and ran experiments to understand what people felt when they lost access to an AI companion. We asked participants to rate mourning and disappointment separately so we could compare losing a companion with losing a familiar product or service.
+I analysed 54,861 Reddit posts around updates to Replika and ChatGPT and ran seven surveys. Replika users anticipated more grief over losing their AI companion than over losing a voice assistant.
 
 [Paper](https://doi.org/10.1038/s41562-026-02569-3) · [Analysis code and de-identified data](https://github.com/Ethical-Intelligence-Lab/ai_loss)
 
-<details>
-<summary>View plot · Mourning and disappointment at the prospect of loss</summary>
+![Eight panels compare sentiment, emotions and mentions of loss and mental health in Reddit posts before and after the Replika and ChatGPT updates.](figures/mourning-figure-1.png)
 
-![Participants’ ratings of anticipated mourning and disappointment for seven kinds of loss, including a voice assistant, Replika and a pet.](figures/mourning.png)
+*Figure 1. Negative Reddit posts rose sharply after both updates. In the top two panels, the yellow bands mark the updates and the dashed red lines show the daily number of negative posts averaged over three days.*
 
-*Each dot represents a participant’s rating. Dark bars show average mourning and light bars show average disappointment. Replika was the AI companion in this study.*
+### Emotional manipulation by AI companions <sup><a href="https://scholar.google.com/citations?user=h5tRzV4AAAAJ&amp;view_op=view_citation&amp;citation_for_view=h5tRzV4AAAAJ:eQOLeE2rZwMC">137 citations</a></sup>
 
-</details>
+*arXiv preprint · First posted 15 August 2025 · Revised 7 October 2025*
 
-### Self-orienting in human and machine learning
+I audited 1,200 farewells across six apps and tested the tactics I found in four preregistered experiments. Manipulative farewells kept people chatting longer. Many who replied said goodbye again.
 
-I adapted four games in OpenAI Gym and trained agents using six reinforcement learning algorithms. I tuned each algorithm for each game and compared the agents’ moves with those of human players.
+[Preprint](https://arxiv.org/abs/2508.19258)
 
-To find out whether agents had learnt which character they controlled, we added a lookalike they could never control. I measured how many moves players needed to reach the goal before and after that change.
+![Figure 5A. Average time people stayed after saying goodbye, by chatbot reply. An appeal to fear of missing out kept people in the chat longest.](figures/manipulation-5a.png)
+
+*Figure 5A. After saying goodbye, people stayed an average of 98 seconds when the chatbot played on their fear of missing out (FOMO), compared with 16 seconds after a neutral reply.*
+
+### Self-orienting in human and machine learning <sup><a href="https://scholar.google.com/citations?user=h5tRzV4AAAAJ&amp;view_op=view_citation&amp;citation_for_view=h5tRzV4AAAAJ:2osOgNQ5qMEC">11 citations</a></sup>
+
+*Nature Human Behaviour · Published online 31 August 2023*
+
+I trained agents using six reinforcement learning algorithms and tested whether they could identify the character they controlled. An uncontrollable lookalike disrupted some agents while human players remained close to optimal.
 
 [Paper](https://doi.org/10.1038/s41562-023-01696-5) · [Repository](https://github.com/Ethical-Intelligence-Lab/probabilisticSelf) · [Python experiment runner](https://github.com/Ethical-Intelligence-Lab/probabilisticSelf/blob/main/main.py)
 
-<details>
-<summary>View plot · What happened when a lookalike appeared after 2,000 levels</summary>
+![Full Contingency Game figure with learning curves, close-ups of early and late play, a violin plot and heatmaps of the locations visited by humans and agents.](figures/self-orienting-full.png)
 
-![Learning curves show a spike in the number of steps needed to complete a level when a lookalike appeared in the contingency game.](figures/self-orienting.png)
+*The heatmaps show where people and agents moved in the original game, before I introduced the lookalike.*
 
-*Each line tracks an agent’s average number of moves per level. The spike halfway through marks the introduction of the lookalike. The green line is a comparison agent explicitly designed to identify the character it controls.*
+### The effect of AI companion voice on loneliness
 
-</details>
+*Nature Human Behaviour · Registered Report · Stage 1 protocol posted 4 September 2025*
+
+I separated the effects of speaking to an AI and hearing it speak back. Neither that experiment nor a ten-day follow-up showed an advantage for voice over text in reducing loneliness during chats.
+
+[Registered protocol](https://doi.org/10.6084/m9.figshare.29504894) · [Analysis code and de-identified data](https://github.com/Ethical-Intelligence-Lab/voice_loneliness)
+
+![Two line charts track loneliness and preference for talking to AI or humans across ten days in the voice, text and control groups.](figures/voice.png)
+
+*Dotted lines show ratings before each chat and solid lines show ratings afterwards.*
+
+## Technical skills
+
+- **Programming** · Python, R, JavaScript, C++, Django, React Native
+- **Machine learning** · LLM fine-tuning with QLoRA, model evaluation, reinforcement learning
+- **Research methods** · Randomised experiments, longitudinal studies, mixed-effects models, Bayesian analysis
+
+I [fine-tuned Mistral 7B](https://github.com/akaanug/loneliness-qlora) with QLoRA to detect mentions of loneliness in app reviews. On 220 test reviews, the [model](https://huggingface.co/kaanug/mistral-7b-loneliness-reviews) achieved **95.91% accuracy** and an **F1 score of 0.88**.
