@@ -63,12 +63,15 @@ def update(readme, source, day):
     parser = Scholar()
     parser.feed(source)
     parser.close()
+    if not parser.records:
+        raise ValueError("Scholar returned no publication rows. Keeping the previous snapshot.")
     counts = {}
     for heading, (key, title) in PAPERS.items():
         record = parser.records.get(f"{AUTHOR}:{key}", {})
         count = record.get("count", "").strip()
         if record.get("title", "").strip().casefold() != title.casefold() or not re.fullmatch(r"[0-9]+", count):
-            raise ValueError(f"Missing or inconsistent record for {heading}. Keeping the previous snapshot.")
+            issue = "missing ID" if not record else "unexpected title or count"
+            raise ValueError(f"{heading}: {issue} among {len(parser.records)} Scholar rows. Keeping the previous snapshot.")
         link = f"{PROFILE}&amp;view_op=view_citation&amp;citation_for_view={AUTHOR}:{key}"
         label = "citation" if count == "1" else "citations"
         line = f'### {heading} <sup><a href="{link}">{int(count):,} {label}</a></sup>'
@@ -103,10 +106,11 @@ def update(readme, source, day):
 if __name__ == "__main__":
     path = Path("README.md")
     original = path.read_text(encoding="utf-8")
-    with urlopen(PROFILE, timeout=25) as response:
+    with urlopen(PROFILE + "&hl=en", timeout=25) as response:
         if urlsplit(response.geturl()).hostname != "scholar.google.com":
             raise ValueError("Unexpected response from Scholar")
         source = decode_page(response.read(), response.headers.get_content_charset())
     result = update(original, source, datetime.now(timezone.utc).date())
+    print(f"Verified all {len(PAPERS)} linked papers on Google Scholar.")
     if result != original:
         path.write_text(result, encoding="utf-8")
