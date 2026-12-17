@@ -16,7 +16,7 @@ For the six papers below, I developed hypotheses and designed studies with my co
 
 *Journal of Consumer Research · Published online 25 June 2025*
 
-I measured loneliness before and after daily chats for a week. On average, people felt less lonely after each chat. The result held when I included people who missed sessions.
+People felt less lonely after each chat with the AI companion.
 
 [Paper (PDF)](https://www.hbs.edu/ris/Publication%20Files/AI%20Companions%20Reduce%20Loneliness%2011.7.2025_57451c02-8047-4e0d-abfc-55841f64166d.pdf) · [Study materials](https://osf.io/hf9xe/) · [Training example](https://github.com/akaanug/loneliness-qlora) · [Model](https://huggingface.co/kaanug/mistral-7b-loneliness-reviews)
 
@@ -28,7 +28,7 @@ I measured loneliness before and after daily chats for a week. On average, peopl
 
 *Journal of Consumer Psychology · Published online 26 October 2023*
 
-I analysed how people described distress in chatbot conversations, then tested five AI companion apps. Even when the apps recognised a crisis, they sometimes gave risky advice.
+I analysed how people described distress in chatbot conversations, then tested five AI companion apps. Even when the apps recognised a crisis, they frequently gave risky advice.
 
 [Paper](https://myscp.onlinelibrary.wiley.com/doi/abs/10.1002/jcpy.1393) · [How the apps responded](figures/mental-health.png)
 
@@ -42,7 +42,7 @@ I analysed how people described distress in chatbot conversations, then tested f
 
 *Nature Human Behaviour · Published online 3 September 2026*
 
-I analysed 54,861 Reddit posts around updates to Replika and ChatGPT and ran seven surveys. Replika users anticipated more grief over losing their AI companion than over losing a voice assistant.
+I analysed 54,861 Reddit posts around updates to Replika and ChatGPT and ran seven surveys. Replika users reported closeness exceeding common human ties and anticipated mourning higher than other technologies.
 
 [Paper](https://doi.org/10.1038/s41562-026-02569-3) · [Analysis code and de-identified data](https://github.com/Ethical-Intelligence-Lab/ai_loss)
 
@@ -54,7 +54,7 @@ I analysed 54,861 Reddit posts around updates to Replika and ChatGPT and ran sev
 
 *arXiv preprint · First posted 15 August 2025 · Revised 7 October 2025*
 
-I audited 1,200 farewells across six apps and tested the tactics I found in four preregistered experiments. Manipulative farewells kept people chatting longer. Many who replied said goodbye again.
+I audited 1,200 farewells across six apps and tested the tactics I found in four preregistered experiments. Manipulative farewells kept people chatting longer.
 
 [Preprint](https://arxiv.org/abs/2508.19258)
 
