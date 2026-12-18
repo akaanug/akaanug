@@ -1,6 +1,6 @@
 # Ahmet Kaan Uğuralp
 
-I study how AI systems behave, how they influence people and how we can make them safer. I combine behavioural experiments and machine learning to investigate these questions.
+I study the benefits and risks of AI systems. I combine behavioural experiments, machine learning and software engineering to understand how AI behaves, how it influences people and how we can make it safer.
 
 My research spans **50+ behavioural experiments** with a combined sample of **25,000+ participants**.
 
@@ -28,7 +28,7 @@ People felt less lonely after each chat with the AI companion.
 
 *Journal of Consumer Psychology · Published online 26 October 2023*
 
-I analysed how people described distress in chatbot conversations, then tested five AI companion apps. Even when the apps recognised a crisis, they frequently gave risky advice.
+I analysed how people described distress in chatbot conversations, then tested five AI companion apps. The apps frequently failed to recognise crises or gave risky advice.
 
 [Paper](https://myscp.onlinelibrary.wiley.com/doi/abs/10.1002/jcpy.1393) · [How the apps responded](figures/mental-health.png)
 
