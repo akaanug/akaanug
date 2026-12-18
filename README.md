@@ -78,7 +78,7 @@ I trained agents using six reinforcement learning algorithms and tested whether 
 
 *Nature Human Behaviour · Registered Report · Stage 1 protocol posted 4 September 2025*
 
-I separated the effects of speaking to an AI and hearing it speak back. Neither that experiment nor a ten-day follow-up showed an advantage for voice over text in reducing loneliness during chats.
+I separated the effects of texting with an AI vs. talking with it. Neither a cross-sectional experiment nor a ten-day longitudinal experiment showed an advantage for voice over text in reducing loneliness during chats.
 
 [Registered protocol](https://doi.org/10.6084/m9.figshare.29504894) · [Analysis code and de-identified data](https://github.com/Ethical-Intelligence-Lab/voice_loneliness)
 
